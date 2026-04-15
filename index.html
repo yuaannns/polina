@@ -3,1394 +3,1252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CJM — Школа «Снегири»</title>
+<title>CJM — Частная школа Москва · 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --ink:      #0D1B2E;
-    --ink-soft: #1E3A5F;
-    --cream:    #F8F4EE;
-    --cream-2:  #EDE8DF;
-    --gold:     #C49A3C;
-    --gold-lt:  #E8C97A;
-    --blue:     #2A6BAC;
-    --blue-lt:  #7AB3E0;
-    --teal:     #1D9E75;
-    --teal-lt:  #7ECFB5;
-    --coral:    #C94E3A;
-    --coral-lt: #F0A090;
-    --amber:    #BA7517;
-    --amber-lt: #F0C060;
-    --purple:   #5E3F99;
-    --purple-lt:#B09CD6;
-    --gray:     #8A8680;
-    --gray-lt:  #D6D2CA;
+    --ink:       #0D1B2E;
+    --ink-mid:   #0F2035;
+    --ink-soft:  #1E3A5F;
+    --cream:     #F8F4EE;
+    --cream-2:   #EDE8DF;
+    --gold:      #C49A3C;
+    --gold-lt:   #E8C97A;
+    --blue:      #2A6BAC;
+    --blue-lt:   #7AB3E0;
+    --teal:      #1D9E75;
+    --teal-lt:   #7ECFB5;
+    --coral:     #C94E3A;
+    --coral-lt:  #F0A090;
+    --amber:     #BA7517;
+    --amber-lt:  #F0C060;
+    --purple:    #5E3F99;
+    --purple-lt: #B09CD6;
+    --gray:      #8A8680;
+    --gray-lt:   #D6D2CA;
+    --rose:      #A03060;
+    --rose-lt:   #E0A0C0;
+    --div:       rgba(255,255,255,0.055);
+    --div-strong:rgba(255,255,255,0.10);
   }
 
-  html { font-size: 14px; }
+  html { font-size: 14px; scroll-behavior: smooth; }
   body {
     background: var(--ink);
     color: var(--cream);
     font-family: 'DM Sans', sans-serif;
     font-weight: 300;
     min-height: 100vh;
-    overflow-x: auto;
+    padding-top: 54px;
   }
 
-  /* ── HEADER ─────────────────────────────────────────────── */
+  /* ── TOPBAR ──────────────────────────────────────── */
+  .dl-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,46,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(196,154,60,0.22);
+    padding: 9px 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .dl-bar-title {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: .13em; text-transform: uppercase;
+    color: rgba(248,244,238,.4);
+  }
+  .dl-bar-title strong { color: var(--gold); }
+  .dl-btns { display: flex; gap: 10px; align-items: center; }
+  .btn-dl {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 18px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: none; text-decoration: none;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .btn-primary { background: var(--gold); color: var(--ink); }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(196,154,60,.3); }
+  .btn-secondary { background: rgba(255,255,255,.07); color: var(--cream); border: 1px solid rgba(255,255,255,.12); }
+  .btn-secondary:hover { background: rgba(255,255,255,.12); }
+
+  /* ── MASTHEAD ────────────────────────────────────── */
   .masthead {
-    padding: 40px 48px 32px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    background: linear-gradient(135deg, #0D1B2E 0%, #152840 100%);
+    padding: 42px 48px 34px;
+    border-bottom: 1px solid var(--div);
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 28px; flex-wrap: wrap;
+    background: linear-gradient(140deg, #0D1B2E 0%, #132233 60%, #0A1826 100%);
   }
   .masthead-left { max-width: 680px; }
   .eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
     display: flex; align-items: center; gap: 10px;
   }
-  .eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--gold); flex-shrink:0; }
   .masthead h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--cream);
+    font-size: 40px; font-weight: 900; line-height: 1.08;
+    letter-spacing: -.025em; color: var(--cream);
   }
   .masthead h1 em { font-style: italic; color: var(--gold); }
   .masthead-sub {
-    margin-top: 12px;
-    font-size: 13px;
-    color: rgba(248,244,238,0.55);
-    line-height: 1.6;
-    max-width: 520px;
+    margin-top: 14px; font-size: 12.5px;
+    color: rgba(248,244,238,.5); line-height: 1.65; max-width: 560px;
   }
-  .masthead-meta {
-    display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0;
-  }
+  .masthead-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex-shrink: 0; }
   .meta-pill {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: rgba(196,154,60,0.12);
-    border: 1px solid rgba(196,154,60,0.25);
-    color: var(--gold-lt);
-    padding: 5px 12px;
-    border-radius: 20px;
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .11em; text-transform: uppercase;
+    background: rgba(196,154,60,.1); border: 1px solid rgba(196,154,60,.22);
+    color: var(--gold-lt); padding: 5px 13px; border-radius: 20px;
+    white-space: nowrap;
   }
 
-  /* ── PERSONA STRIP ───────────────────────────────────────── */
+  /* ── PERSONAS ────────────────────────────────────── */
   .persona-strip {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    background: #111E2F;
-    padding: 0 48px;
+    display: flex; background: #0E1D30;
+    border-bottom: 1px solid var(--div); padding: 0 48px;
+    overflow-x: auto;
   }
   .persona-item {
-    flex: 1;
-    padding: 16px 16px 16px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-right: 1px solid rgba(255,255,255,0.06);
-    min-width: 0;
+    flex: 1; min-width: 130px;
+    padding: 14px 14px 14px 0;
+    display: flex; align-items: center; gap: 10px;
+    border-right: 1px solid var(--div);
   }
   .persona-item:last-child { border-right: none; }
   .persona-dot {
-    width: 32px; height: 32px; border-radius: 50%;
+    width: 34px; height: 34px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; flex-shrink: 0;
+    font-size: 9px; font-family: 'DM Mono', monospace;
+    letter-spacing: .02em; flex-shrink: 0; font-weight: 700;
   }
   .persona-info { min-width: 0; }
-  .persona-name { font-weight: 600; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .persona-desc { font-size: 9px; color: rgba(248,244,238,0.45); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* ── ROWS LABEL ──────────────────────────────────────────── */
-  .cjm-wrapper {
-    display: flex;
-    min-width: max-content;
+  .persona-name {
+    font-weight: 600; font-size: 11px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .persona-desc {
+    font-size: 9px; color: rgba(248,244,238,.4);
+    margin-top: 2px; line-height: 1.4;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Row labels column */
+  /* ── SCROLL HINT ─────────────────────────────────── */
+  .scroll-hint {
+    padding: 9px 48px 5px;
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    color: rgba(248,244,238,.22); letter-spacing: .12em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .scroll-hint::after { content: '→→→'; letter-spacing: .22em; }
+
+  /* ── CJM WRAPPER ─────────────────────────────────── */
+  .cjm-outer { overflow-x: auto; }
+  .cjm-wrapper { display: flex; min-width: max-content; }
+
+  /* Row-label column */
   .row-labels {
-    width: 140px;
-    flex-shrink: 0;
-    background: #0A1520;
-    border-right: 1px solid rgba(255,255,255,0.07);
-    position: sticky;
-    left: 0;
-    z-index: 10;
+    width: 144px; flex-shrink: 0;
+    background: #08131E;
+    border-right: 1px solid var(--div-strong);
+    position: sticky; left: 0; z-index: 20;
+    display: flex; flex-direction: column;
   }
   .row-label-header {
-    height: 72px;
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
+    height: 78px; flex-shrink: 0;
+    display: flex; align-items: center; padding: 0 16px;
+    border-bottom: 1px solid var(--div-strong);
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
   }
   .row-label {
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    gap: 8px;
-    position: relative;
-  }
-  .row-label-icon { font-size: 14px; flex-shrink: 0; }
-  .row-label-text {
-    font-size: 10px;
-    font-weight: 500;
-    color: rgba(248,244,238,0.6);
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-  }
-
-  /* ── STAGE COLUMNS ───────────────────────────────────────── */
-  .stages-grid {
-    display: flex;
-    flex: 1;
-  }
-
-  .stage-col {
-    width: 220px;
+    display: flex; align-items: center; padding: 0 14px;
+    border-bottom: 1px solid var(--div); gap: 9px;
     flex-shrink: 0;
-    border-right: 1px solid rgba(255,255,255,0.06);
-    display: flex;
-    flex-direction: column;
+  }
+  .row-label-icon { font-size: 15px; flex-shrink: 0; }
+  .row-label-text {
+    font-size: 10px; font-weight: 500;
+    color: rgba(248,244,238,.55); line-height: 1.35; letter-spacing: .02em;
+  }
+
+  /* Row heights — must match .r-* classes exactly */
+  .r-actions  { min-height: 148px; }
+  .r-thoughts { min-height: 172px; }
+  .r-emotions { min-height: 132px; }
+  .r-pain     { min-height: 110px; }
+  .r-data     { min-height: 90px;  }
+  .r-moment   { min-height: 96px;  }
+  .r-opps     { min-height: 110px; }
+
+  /* Stage columns */
+  .stages-grid { display: flex; flex: 1; }
+  .stage-col {
+    width: 224px; flex-shrink: 0;
+    border-right: 1px solid var(--div);
+    display: flex; flex-direction: column;
   }
   .stage-col:last-child { border-right: none; }
 
   /* Stage header */
   .stage-header {
-    height: 72px;
-    padding: 12px 14px 10px;
-    border-bottom: 2px solid;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
+    height: 78px; flex-shrink: 0;
+    padding: 13px 16px 11px;
+    border-bottom: 2.5px solid var(--c, var(--blue));
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
   }
   .stage-header::before {
     content: attr(data-num);
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
     font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    font-weight: 900;
-    opacity: 0.07;
-    line-height: 1;
+    font-size: 54px; font-weight: 900; opacity: .06; line-height: 1;
+    pointer-events: none;
   }
   .stage-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.6;
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .15em; text-transform: uppercase; opacity: .55;
     margin-bottom: 4px;
   }
   .stage-title {
     font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    font-size: 14px; font-weight: 700; line-height: 1.22;
+    letter-spacing: -.01em;
+    color: var(--c-lt, var(--blue-lt));
   }
 
-  /* Cells */
+  /* Stage cell */
   .stage-cell {
-    padding: 14px 14px;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    font-size: 11px;
-    line-height: 1.55;
-    color: rgba(248,244,238,0.75);
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--div);
+    font-size: 11px; line-height: 1.57;
+    color: rgba(248,244,238,.72);
+    display: flex; flex-direction: column;
   }
+  .stage-cell:last-child { border-bottom: none; }
 
-  /* ── CELL CONTENT COMPONENTS ─────────────────────────────── */
+  /* Cell tag */
   .cell-tag {
-    display: inline-block;
-    font-family: 'DM Mono', monospace;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 10px;
-    margin-bottom: 7px;
+    display: inline-block; align-self: flex-start;
+    font-family: 'DM Mono', monospace; font-size: 8px;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
+  }
+  .stage-tag {
+    background: color-mix(in srgb, var(--c, var(--blue)) 13%, transparent);
+    color: var(--c-lt, var(--blue-lt));
+    border: 1px solid color-mix(in srgb, var(--c, var(--blue)) 24%, transparent);
   }
 
-  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  /* Bullet list */
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; }
   .bullet-list li {
-    display: flex; gap: 7px; font-size: 11px; line-height: 1.45;
-    color: rgba(248,244,238,0.75);
+    display: flex; gap: 7px; font-size: 11px; line-height: 1.46;
+    color: rgba(248,244,238,.72);
   }
   .bullet-list li::before {
-    content: '→';
-    flex-shrink: 0;
-    opacity: 0.45;
-    font-size: 10px;
-    margin-top: 1px;
+    content: '→'; flex-shrink: 0; opacity: .38;
+    font-size: 10px; margin-top: 1px;
   }
 
   /* Quote */
   .mini-quote {
-    border-left: 2px solid;
-    padding: 7px 10px;
-    margin-top: 8px;
-    border-radius: 0 4px 4px 0;
-    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--c, var(--blue));
+    padding: 7px 10px 7px 11px;
+    margin-top: 8px; border-radius: 0 5px 5px 0;
+    background: rgba(255,255,255,.028);
   }
+  .mini-quote:first-of-type { margin-top: 0; }
   .mini-quote p {
-    font-size: 10px;
-    font-style: italic;
-    line-height: 1.5;
-    color: rgba(248,244,238,0.65);
+    font-size: 10.5px; font-style: italic;
+    line-height: 1.52; color: rgba(248,244,238,.65);
   }
   .mini-quote cite {
-    display: block;
-    font-size: 9px;
-    font-style: normal;
+    display: block; font-size: 9px; font-style: normal;
     font-family: 'DM Mono', monospace;
-    margin-top: 4px;
-    opacity: 0.5;
+    margin-top: 5px; opacity: .45;
+    letter-spacing: .04em;
   }
 
-  /* Emotion bar */
-  .emotion-wrapper { display: flex; flex-direction: column; gap: 4px; }
-  .emotion-bar-row { display: flex; align-items: center; gap: 8px; font-size: 10px; }
-  .emotion-label { width: 72px; flex-shrink: 0; color: rgba(248,244,238,0.55); }
-  .emotion-track {
-    flex: 1; height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+  /* Emotion bars */
+  .emotion-wrapper { display: flex; flex-direction: column; gap: 6px; }
+  .emotion-bar-row { display: flex; align-items: center; gap: 9px; }
+  .emotion-emoji { font-size: 14px; flex-shrink: 0; width: 20px; text-align: center; }
+  .emotion-label {
+    width: 86px; flex-shrink: 0;
+    font-size: 10px; color: rgba(248,244,238,.5); line-height: 1;
   }
-  .emotion-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
-  .emotion-emoji { font-size: 13px; }
+  .emotion-track {
+    flex: 1; height: 5px;
+    background: rgba(255,255,255,.08);
+    border-radius: 3px; overflow: hidden;
+  }
+  .emotion-fill {
+    height: 100%; border-radius: 3px;
+    background: var(--c, var(--blue));
+    transition: width .6s ease;
+  }
 
   /* Pain chips */
-  .pain-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pain-chips { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
   .pain-chip {
-    font-size: 9px;
-    padding: 3px 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(201,78,58,0.3);
-    background: rgba(201,78,58,0.08);
+    font-size: 9px; padding: 3px 9px; border-radius: 10px;
+    border: 1px solid rgba(201,78,58,.28);
+    background: rgba(201,78,58,.07);
     color: var(--coral-lt);
     font-family: 'DM Mono', monospace;
+    line-height: 1.4;
   }
 
   /* Opportunity chips */
-  .opp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .opp-chips { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
   .opp-chip {
-    font-size: 9px;
-    padding: 3px 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(29,158,117,0.3);
-    background: rgba(29,158,117,0.08);
+    font-size: 9px; padding: 3px 9px; border-radius: 10px;
+    border: 1px solid rgba(29,158,117,.28);
+    background: rgba(29,158,117,.07);
     color: var(--teal-lt);
     font-family: 'DM Mono', monospace;
+    line-height: 1.4;
   }
 
   /* Moment of truth */
   .mot-badge {
-    background: rgba(196,154,60,0.1);
-    border: 1px solid rgba(196,154,60,0.25);
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 10px;
-    color: var(--gold-lt);
-    line-height: 1.45;
+    background: rgba(196,154,60,.09);
+    border: 1px solid rgba(196,154,60,.22);
+    border-radius: 7px; padding: 10px 12px;
+    font-size: 10.5px; color: var(--gold-lt); line-height: 1.5;
   }
-  .mot-badge strong { display: block; font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; opacity: 0.7; }
+  .mot-badge strong {
+    display: block; font-size: 8.5px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .11em; text-transform: uppercase;
+    margin-bottom: 5px; opacity: .65;
+  }
 
-  /* Score badge */
-  .score-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* Score grid */
+  .score-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
   .score-item { text-align: center; }
   .score-num {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 900;
-    line-height: 1;
-    display: block;
+    font-size: 26px; font-weight: 900;
+    line-height: 1; display: block;
   }
-  .score-lbl { font-size: 8px; opacity: 0.5; display: block; margin-top: 2px; font-family: 'DM Mono', monospace; text-transform: uppercase; }
-
-  /* ── ROW HEIGHT SYNC ─────────────────────────────────────── */
-  .r-actions   { min-height: 130px; }
-  .r-thoughts  { min-height: 155px; }
-  .r-emotions  { min-height: 120px; }
-  .r-pain      { min-height: 100px; }
-  .r-data      { min-height: 90px;  }
-  .r-moment    { min-height: 90px;  }
-  .r-opps      { min-height: 100px; }
-
-  /* ── STAGE COLOR THEMES ───────────────────────────────────── */
-  .s-awareness  { --c: var(--purple); --c-lt: var(--purple-lt); }
-  .s-search     { --c: var(--blue);   --c-lt: var(--blue-lt);   }
-  .s-onboard    { --c: var(--teal);   --c-lt: var(--teal-lt);   }
-  .s-primary    { --c: var(--gold);   --c-lt: var(--gold-lt);   }
-  .s-middle     { --c: var(--amber);  --c-lt: var(--amber-lt);  }
-  .s-senior     { --c: var(--coral);  --c-lt: var(--coral-lt);  }
-  .s-grad       { --c: var(--teal);   --c-lt: var(--teal-lt);   }
-
-  .stage-header { border-color: var(--c); }
-  .stage-title  { color: var(--c-lt); }
-  .cell-tag.stage-tag { background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c-lt); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
-  .mini-quote   { border-color: var(--c); }
-  .emotion-fill { background: var(--c); }
-
-  /* ── LEGEND ──────────────────────────────────────────────── */
-  .legend-bar {
-    display: flex; gap: 20px; flex-wrap: wrap;
-    padding: 16px 48px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    background: #0A1520;
-    font-size: 10px;
-    color: rgba(248,244,238,0.45);
-    align-items: center;
-  }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-  /* ── FOOTER ──────────────────────────────────────────────── */
-  .footer {
-    padding: 24px 48px;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(248,244,238,0.25);
-    letter-spacing: 0.08em;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+  .score-lbl {
+    font-size: 8px; opacity: .48; display: block;
+    margin-top: 3px; font-family: 'DM Mono', monospace;
+    text-transform: uppercase; line-height: 1.3; max-width: 80px;
   }
 
-  /* ── SCROLL HINT ─────────────────────────────────────────── */
-  .scroll-hint {
-    padding: 10px 48px 4px;
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(248,244,238,0.25);
-    letter-spacing: 0.1em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .scroll-hint::after { content: '→→→'; letter-spacing: 0.2em; }
+  /* Stage color themes */
+  .s-awareness { --c: var(--purple); --c-lt: var(--purple-lt); }
+  .s-search    { --c: var(--blue);   --c-lt: var(--blue-lt);   }
+  .s-onboard   { --c: var(--teal);   --c-lt: var(--teal-lt);   }
+  .s-primary   { --c: var(--gold);   --c-lt: var(--gold-lt);   }
+  .s-middle    { --c: var(--amber);  --c-lt: var(--amber-lt);  }
+  .s-senior    { --c: var(--coral);  --c-lt: var(--coral-lt);  }
+  .s-exit      { --c: var(--rose);   --c-lt: var(--rose-lt);   }
+  .s-grad      { --c: var(--teal);   --c-lt: var(--teal-lt);   }
 
-  @media print {
-    body { background: white; color: #111; }
+  /* ── INSIGHTS ────────────────────────────────────── */
+  .insights-section {
+    padding: 42px 48px;
+    background: #0E1D30;
+    border-top: 1px solid var(--div);
   }
-
-  /* ── DOWNLOAD BUTTON ───────────────────────────────────────── */
-  .dl-bar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(13,27,46,0.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(196,154,60,0.25);
-    padding: 10px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 26px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--gold); flex-shrink:0; }
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
-  .dl-bar-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(248,244,238,0.45);
-  }
-  .dl-bar-title strong { color: var(--gold); }
-  .dl-btns { display: flex; gap: 10px; align-items: center; }
-  .btn-dl {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    border-radius: 6px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    text-decoration: none;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-  }
-  .btn-primary {
-    background: var(--gold);
-    color: var(--ink);
-  }
-  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
-  .btn-secondary {
-    background: rgba(255,255,255,0.07);
-    color: var(--cream);
-    border: 1px solid rgba(255,255,255,0.12);
-  }
-  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
-  .btn-icon { font-size: 14px; }
-  body { padding-top: 52px; }
+  .insight-card { border-radius: 9px; padding: 20px 18px; }
+  .insight-icon { font-size: 22px; margin-bottom: 11px; display: block; }
+  .insight-title { font-weight: 600; font-size: 12px; margin-bottom: 9px; line-height: 1.35; }
+  .insight-body { font-size: 11px; line-height: 1.62; color: rgba(248,244,238,.62); }
+  .insight-body strong { color: var(--cream); }
 
-  /* ── PRINT STYLES ──────────────────────────────────────────── */
-  @page {
-    size: A3 landscape;
-    margin: 10mm 8mm;
+  /* ── LEGEND ──────────────────────────────────────── */
+  .legend-bar {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    padding: 14px 48px;
+    border-top: 1px solid var(--div);
+    background: #08131E;
+    font-size: 10px; color: rgba(248,244,238,.42);
+    align-items: center;
   }
+  .legend-item { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .legend-sep { color: rgba(255,255,255,.15); margin: 0 4px; }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  .footer {
+    padding: 20px 48px;
+    border-top: 1px solid var(--div);
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    color: rgba(248,244,238,.22); letter-spacing: .07em;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* ── PRINT ───────────────────────────────────────── */
+  @page { size: A2 landscape; margin: 7mm 6mm; }
   @media print {
     .dl-bar { display: none !important; }
-    .scroll-hint { display: none !important; }
-    body {
-      padding-top: 0 !important;
-      background: #0D1B2E !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-      color-adjust: exact !important;
-    }
-    html { font-size: 11px; }
-    .masthead { padding: 20px 28px 18px; }
+    body { padding-top: 0 !important; background: #0D1B2E !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html { font-size: 10px; }
+    .masthead { padding: 18px 26px; }
     .masthead h1 { font-size: 26px; }
     .masthead-sub { font-size: 10px; }
-    .persona-strip { padding: 0 28px; }
+    .persona-strip { padding: 0 26px; }
+    .cjm-outer { overflow-x: visible !important; }
     .cjm-wrapper { min-width: unset; }
-    div[style*="overflow-x"] { overflow-x: visible !important; }
-    .row-labels { width: 110px; position: relative; }
-    .stage-col { width: 170px; }
-    .stage-header { height: 56px; }
+    .row-labels { width: 108px; position: relative; }
+    .stage-col { width: 162px; }
+    .stage-header { height: 56px; padding: 8px 10px; }
     .stage-title { font-size: 11px; }
-    .stage-cell { padding: 8px 10px; font-size: 9px; }
+    .stage-cell { padding: 7px 9px; font-size: 8.5px; }
     .mini-quote p { font-size: 8px; }
-    .bullet-list li { font-size: 9px; }
-    .pain-chip, .opp-chip { font-size: 7px; padding: 2px 5px; }
-    .score-num { font-size: 16px; }
-    .mot-badge { font-size: 8px; padding: 6px 8px; }
-    div[style*="padding: 40px 48px"] { padding: 20px 28px !important; }
-    div[style*="grid-template-columns"] { grid-template-columns: repeat(3, 1fr) !important; }
-    .legend-bar { padding: 10px 28px; font-size: 8px; }
-    .footer { padding: 10px 28px; font-size: 8px; }
-    .row-label { min-height: auto !important; }
-    .r-actions, .r-thoughts, .r-emotions, .r-pain, .r-data, .r-moment, .r-opps {
-      min-height: auto !important;
-    }
-    .emotion-bar-row { gap: 4px; }
+    .bullet-list li { font-size: 8.5px; gap: 5px; }
+    .pain-chip, .opp-chip { font-size: 7px; padding: 2px 6px; }
+    .score-num { font-size: 18px; }
+    .mot-badge { font-size: 8px; padding: 7px 9px; }
+    .r-actions, .r-thoughts, .r-emotions, .r-pain, .r-data, .r-moment, .r-opps { min-height: auto !important; }
+    .insights-grid { grid-template-columns: repeat(3,1fr) !important; }
+    .insights-section { padding: 24px 26px; }
+    .legend-bar { padding: 10px 26px; }
+    .footer { padding: 10px 26px; }
     .emotion-track { height: 4px; }
-    .cell-tag { font-size: 7px; padding: 1px 5px; margin-bottom: 5px; }
   }
-
 </style>
 </head>
 <body>
 
+<!-- TOPBAR -->
 <div class="dl-bar" id="dl-bar">
-  <div class="dl-bar-title">CJM · <strong>Школа «Снегири»</strong> · Customer Journey Map · 2026</div>
+  <div class="dl-bar-title">CJM · <strong>Частная школа · Москва</strong> · Customer Journey Map · 2026</div>
   <div class="dl-btns">
-    <button class="btn-dl btn-secondary" onclick="downloadHTML()" title="Скачать интерактивный HTML">
-      <span class="btn-icon">🗂️</span> Скачать HTML
-    </button>
-    <button class="btn-dl btn-primary" onclick="window.print()" title="Распечатать / Сохранить как PDF">
-      <span class="btn-icon">⬇️</span> Сохранить PDF
-    </button>
+    <button class="btn-dl btn-secondary" onclick="downloadHTML()"><span>🗂️</span> Скачать HTML</button>
+    <button class="btn-dl btn-primary" onclick="window.print()"><span>⬇️</span> Сохранить PDF</button>
   </div>
 </div>
-
 <script>
 function downloadHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
   const a = document.createElement('a');
-  a.href = window.location.href;
-  a.download = 'Snegiri_CJM_2026.html';
-  // If running as file, get the source
-  const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html;charset=utf-8'});
   a.href = URL.createObjectURL(blob);
-  a.download = 'Snegiri_CJM_2026.html';
+  a.download = 'CJM_ChastnajaShkola_2026.html';
   a.click();
   URL.revokeObjectURL(a.href);
 }
+window.addEventListener('beforeprint', () => document.getElementById('dl-bar').style.display = 'none');
+window.addEventListener('afterprint',  () => document.getElementById('dl-bar').style.display = 'flex');
 
-// Auto-hide bar on print
-window.addEventListener('beforeprint', () => {
-  document.getElementById('dl-bar').style.display = 'none';
-});
-window.addEventListener('afterprint', () => {
-  document.getElementById('dl-bar').style.display = 'flex';
+// Animate emotion bars on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.emotion-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    setTimeout(() => { el.style.width = w; }, 300);
+  });
 });
 </script>
 
-
-<!-- ══════════════════ MASTHEAD ══════════════════ -->
+<!-- MASTHEAD -->
 <header class="masthead">
   <div class="masthead-left">
     <div class="eyebrow">Customer Journey Map</div>
-    <h1>Путь клиента<br><em>Школы «Снегири»</em></h1>
-    <p class="masthead-sub">
-      Основан на данных: 5 глубинных интервью с родителями · опрос 58 учеников · опрос 23 педагогов · качественный тематический анализ 106 закодированных фрагментов транскриптов. Отражает путь семьи от момента осознания потребности до выпуска и лояльности.
-    </p>
+    <h1>Путь семьи в<br><em>частной школе Москвы</em></h1>
+    <p class="masthead-sub">Основан на данных: 7 глубинных интервью с родителями · качественный тематический анализ 25 открытых кодов · кросс-анализ 7 кейсов. Отражает путь семьи от осознания потребности до выпуска и лояльности. Хорошкола, МЭШ и другие частные школы.</p>
   </div>
   <div class="masthead-meta">
-    <span class="meta-pill">5 глубинных интервью</span>
-    <span class="meta-pill">7 этапов пути</span>
+    <span class="meta-pill">7 глубинных интервью</span>
+    <span class="meta-pill">8 этапов пути</span>
     <span class="meta-pill">12 строк анализа</span>
-    <span class="meta-pill">Москва · 2026</span>
+    <span class="meta-pill">Москва · Апрель 2026</span>
   </div>
 </header>
 
-<!-- ══════════════════ PERSONAS ══════════════════ -->
+<!-- PERSONAS -->
 <div class="persona-strip">
   <div class="persona-item">
-    <div class="persona-dot" style="background:rgba(94,63,153,0.25);color:#B09CD6;">E</div>
+    <div class="persona-dot" style="background:rgba(94,63,153,.25);color:#B09CD6;">Р1</div>
     <div class="persona-info">
       <div class="persona-name" style="color:#B09CD6;">Респондент 1</div>
-      <div class="persona-desc">3 детей · педагог-психолог · обратный переход</div>
+      <div class="persona-desc">1 ребёнок · 10 кл. · стабильно доволен · Хорошкола</div>
     </div>
   </div>
   <div class="persona-item">
-    <div class="persona-dot" style="background:rgba(42,107,172,0.25);color:#7AB3E0;">Ю</div>
+    <div class="persona-dot" style="background:rgba(29,158,117,.25);color:#7ECFB5;">Р2</div>
     <div class="persona-info">
-      <div class="persona-name" style="color:#7AB3E0;">Респондент 2</div>
-      <div class="persona-desc">1 ребёнок · British → Сколка · прикладное</div>
+      <div class="persona-name" style="color:#7ECFB5;">Респондент 2</div>
+      <div class="persona-desc">3 детей · ценности > оценок · Хорошкола</div>
     </div>
   </div>
   <div class="persona-item">
-    <div class="persona-dot" style="background:rgba(29,158,117,0.25);color:#7ECFB5;">М</div>
+    <div class="persona-dot" style="background:rgba(186,117,23,.25);color:#F0C060;">Р3</div>
     <div class="persona-info">
-      <div class="persona-name" style="color:#7ECFB5;">Респондент 3</div>
-      <div class="persona-desc">3 детей · ищет школу сейчас · рефлексивная</div>
+      <div class="persona-name" style="color:#F0C060;">Респондент 3</div>
+      <div class="persona-desc">3 детей · психолог · обратный переход в госшколу</div>
     </div>
   </div>
   <div class="persona-item">
-    <div class="persona-dot" style="background:rgba(201,78,58,0.25);color:#F0A090;">Е</div>
+    <div class="persona-dot" style="background:rgba(196,154,60,.25);color:#E8C97A;">Р4</div>
     <div class="persona-info">
-      <div class="persona-name" style="color:#F0A090;">Респондент 4</div>
-      <div class="persona-desc">1 ребёнок · 10 кл. · стабильно доволен</div>
+      <div class="persona-name" style="color:#E8C97A;">Респондент 4</div>
+      <div class="persona-desc">2 детей · творческий ребёнок · Хорошкола</div>
     </div>
   </div>
   <div class="persona-item">
-    <div class="persona-dot" style="background:rgba(186,117,23,0.25);color:#F0C060;">С</div>
+    <div class="persona-dot" style="background:rgba(42,107,172,.25);color:#7AB3E0;">Р5</div>
     <div class="persona-info">
-      <div class="persona-name" style="color:#F0C060;">Респондент 5</div>
-      <div class="persona-desc">2 детей · из гос. школы · бегство от казёнщины</div>
+      <div class="persona-name" style="color:#7AB3E0;">Респондент 5</div>
+      <div class="persona-desc">2 детей · бегство от казёнщины · Хорошкола</div>
+    </div>
+  </div>
+  <div class="persona-item">
+    <div class="persona-dot" style="background:rgba(201,78,58,.25);color:#F0A090;">Р6</div>
+    <div class="persona-info">
+      <div class="persona-name" style="color:#F0A090;">Респондент 6</div>
+      <div class="persona-desc">3 детей · МЭШ · выпускник + 9 кл. + 2 кл.</div>
+    </div>
+  </div>
+  <div class="persona-item">
+    <div class="persona-dot" style="background:rgba(160,48,96,.25);color:#E0A0C0;">Р7</div>
+    <div class="persona-info">
+      <div class="persona-name" style="color:#E0A0C0;">Респондент 7</div>
+      <div class="persona-desc">1 ребёнок · творческий вуз · Кембридж→Хорошкола</div>
     </div>
   </div>
 </div>
 
 <div class="scroll-hint">Прокрутите вправо для просмотра всех этапов</div>
 
-<!-- ══════════════════ CJM GRID ══════════════════ -->
-<div style="overflow-x: auto;">
+<!-- CJM GRID -->
+<div class="cjm-outer">
 <div class="cjm-wrapper">
 
   <!-- ROW LABELS -->
   <div class="row-labels">
-    <div class="row-label-header">Строка / Слой</div>
-
-    <div class="row-label r-actions" style="min-height:130px;">
-      <div class="row-label-icon">🎯</div>
-      <div class="row-label-text">Действия<br>и точки касания</div>
+    <div class="row-label-header">Строки анализа</div>
+    <div class="row-label r-actions">
+      <span class="row-label-icon">🎬</span>
+      <span class="row-label-text">Действия<br>родителей</span>
     </div>
-    <div class="row-label r-thoughts" style="min-height:155px;">
-      <div class="row-label-icon">💭</div>
-      <div class="row-label-text">Мысли и цитаты<br>родителей</div>
+    <div class="row-label r-thoughts">
+      <span class="row-label-icon">💭</span>
+      <span class="row-label-text">Мысли<br>и вопросы</span>
     </div>
-    <div class="row-label r-emotions" style="min-height:120px;">
-      <div class="row-label-icon">❤️</div>
-      <div class="row-label-text">Эмоции<br>(интенсивность)</div>
+    <div class="row-label r-emotions">
+      <span class="row-label-icon">🎭</span>
+      <span class="row-label-text">Эмоции</span>
     </div>
-    <div class="row-label r-pain" style="min-height:100px;">
-      <div class="row-label-icon">⚡</div>
-      <div class="row-label-text">Болевые<br>точки</div>
+    <div class="row-label r-pain">
+      <span class="row-label-icon">🔥</span>
+      <span class="row-label-text">Болевые<br>точки</span>
     </div>
-    <div class="row-label r-data" style="min-height:90px;">
-      <div class="row-label-icon">📊</div>
-      <div class="row-label-text">Данные<br>опроса</div>
+    <div class="row-label r-data">
+      <span class="row-label-icon">📊</span>
+      <span class="row-label-text">Паттерн<br>из данных</span>
     </div>
-    <div class="row-label r-moment" style="min-height:90px;">
-      <div class="row-label-icon">⭐</div>
-      <div class="row-label-text">Момент<br>истины</div>
+    <div class="row-label r-moment">
+      <span class="row-label-icon">⚡</span>
+      <span class="row-label-text">Момент<br>истины</span>
     </div>
-    <div class="row-label r-opps" style="min-height:100px;">
-      <div class="row-label-icon">🌱</div>
-      <div class="row-label-text">Возможности<br>для школы</div>
+    <div class="row-label r-opps">
+      <span class="row-label-icon">💡</span>
+      <span class="row-label-text">Возможности<br>улучшения</span>
     </div>
   </div>
 
-  <!-- STAGES GRID -->
   <div class="stages-grid">
 
-    <!-- ══ STAGE 1: ОСОЗНАНИЕ ══ -->
-    <div class="stage-col s-awareness">
-      <div class="stage-header" data-num="1">
-        <div class="stage-num">Этап 01</div>
-        <div class="stage-title">Осознание<br>потребности</div>
+  <!-- ══ ЭТАП 1: ОСОЗНАНИЕ ══ -->
+  <div class="stage-col s-awareness">
+    <div class="stage-header" data-num="1">
+      <div class="stage-num">Этап 01</div>
+      <div class="stage-title">Осознание<br>потребности</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Триггер</span>
+      <ul class="bullet-list">
+        <li>Нарастающее недовольство текущей школой</li>
+        <li>Разговоры с родителями из окружения</li>
+        <li>Болезненный инцидент (буллинг, конфликт, срыв урока)</li>
+        <li>Переезд в другой город / район</li>
+        <li>Осознание несоответствия ценностей школы своим</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Внутренний голос</span>
+      <div class="mini-quote">
+        <p>«Государственная школа не отвечает нашим требованиям: ни по комфорту, ни по педсоставу, ни по численности классов»</p>
+        <cite>Р1</cite>
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Триггеры</span>
-        <ul class="bullet-list">
-          <li>Недовольство текущей школой (дисциплина, качество)</li>
-          <li>Переезд в новый город / район</li>
-          <li>Аллергия, особые потребности ребёнка</li>
-          <li>Бегство от «казёнщины» гос. системы</li>
-          <li>Мотивационный кризис ребёнка</li>
-        </ul>
+      <div class="mini-quote">
+        <p>«Казёнщина. Формализация, потребительское отношение к детям, необходимость поднимать флаг»</p>
+        <cite>Р5</cite>
       </div>
-
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Голос клиента</span>
-        <div class="mini-quote">
-          <p>«Козёнщина. Формализация многих процессов, потребительское отношение к детям, необходимость поднимать флаг, слушать разговоры о важном.»</p>
-          <cite>Респондент 5</cite>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">😤</span><span class="emotion-label">Раздражение</span><div class="emotion-track"><div class="emotion-fill" style="width:85%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😟</span><span class="emotion-label">Тревога</span><div class="emotion-track"><div class="emotion-fill" style="width:75%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤷</span><span class="emotion-label">Растерянность</span><div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🌱</span><span class="emotion-label">Надежда</span><div class="emotion-track"><div class="emotion-fill" style="width:40%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Нет языка требований</span>
+        <span class="pain-chip">Страх ошибиться</span>
+        <span class="pain-chip">Непонятно, что искать</span>
+        <span class="pain-chip">Боязнь переходного стресса</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--purple-lt)">5/7</span>
+          <span class="score-lbl">ушли из-за ценностей, не качества</span>
         </div>
-        <div class="mini-quote">
-          <p>«Заведующая сказала: "Аллергия — это только ваша проблема". Вот так всё. Нам нужна частная.»</p>
-          <cite>Респондент 1</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😤</span>
-            <span class="emotion-label">Раздражение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:85%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😟</span>
-            <span class="emotion-label">Тревога</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:72%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🔍</span>
-            <span class="emotion-label">Поиск</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:90%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Нет навстречу</span>
-          <span class="pain-chip">Текучка педагогов</span>
-          <span class="pain-chip">Формализм</span>
-          <span class="pain-chip">Плохая дисциплина</span>
-          <span class="pain-chip">Низкий уровень знаний</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--purple-lt);">5/5</span>
-            <span class="score-lbl">Всех респондентов имели триггер</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--purple-lt);">2</span>
-            <span class="score-lbl">Переехали, что усилило поиск</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Родитель понимает: текущая школа не уважает ни ребёнка, ни родителя как партнёра. Начинается активный поиск.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">SEO по болям</span>
-          <span class="opp-chip">Контент «до/после»</span>
-          <span class="opp-chip">Ответы на частые боли</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--purple-lt)">100%</span>
+          <span class="score-lbl">имели опыт гос. школы</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 2: ПОИСК И ВЫБОР ══ -->
-    <div class="stage-col s-search">
-      <div class="stage-header" data-num="2">
-        <div class="stage-num">Этап 02</div>
-        <div class="stage-title">Поиск<br>и выбор школы</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины</strong>
+        Болезненный инцидент в текущей школе — триггер смены. Школа, «ловящая» родителей в этот момент через рекомендации alumni, получает тёплый лид.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Каналы</span>
-        <ul class="bullet-list">
-          <li>Рекомендации знакомых (4/5 семей)</li>
-          <li>Google «лучшие частные школы района»</li>
-          <li>YouTube-ролики с учителями</li>
-          <li>Сайт школы · сравнение топ-листов</li>
-          <li>Консультанты по образованию</li>
-          <li>День открытых дверей</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Работа с амбассадорами</span>
+        <span class="opp-chip">Ценностный манифест на сайте</span>
+        <span class="opp-chip">Реферальная программа</span>
+        <span class="opp-chip">Статьи «для кого мы»</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Голос клиента</span>
-        <div class="mini-quote">
-          <p>«На YouTube были ролики с учителями. Увлечённые люди — учителя новой формации, особое отношение к детям.»</p>
-          <cite>Респондент 4 · выбор школы</cite>
+  <!-- ══ ЭТАП 2: ПОИСК ══ -->
+  <div class="stage-col s-search">
+    <div class="stage-header" data-num="2">
+      <div class="stage-num">Этап 02</div>
+      <div class="stage-title">Поиск<br>и сравнение</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Исследование</span>
+      <ul class="bullet-list">
+        <li>Сарафанное радио — главный источник (5 из 7)</li>
+        <li>Изучение сайта, YouTube-роликов, соцсетей</li>
+        <li>Просмотр рейтингов и отзывов</li>
+        <li>Часть — спонтанный выбор по авторитету (Р6)</li>
+        <li>Проверка логистики: расстояние, транспорт</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Поиск сигнала</span>
+      <div class="mini-quote">
+        <p>«Наткнулся на рекламную интеграцию, покопал поглубже, почитал сайт — но фильтр критического мышления это всё не проходит»</p>
+        <cite>Р5</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Задорнов сказал: вот есть МЭШ, туда и пойдёте — вопрос был решён за столом»</p>
+        <cite>Р6</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤔</span><span class="emotion-label">Неопределённость</span><div class="emotion-track"><div class="emotion-fill" style="width:80%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🧐</span><span class="emotion-label">Скептицизм к рекламе</span><div class="emotion-track"><div class="emotion-fill" style="width:70%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">✨</span><span class="emotion-label">Надежда</span><div class="emotion-track"><div class="emotion-fill" style="width:55%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Информационный шум</span>
+        <span class="pain-chip">Сайты — маркетинг</span>
+        <span class="pain-chip">Нет объективных критериев</span>
+        <span class="pain-chip">Рейтинги не отражают ценности</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--blue-lt)">5/7</span>
+          <span class="score-lbl">нашли школу через знакомых</span>
         </div>
-        <div class="mini-quote">
-          <p>«Пообщался с детьми, которые там учились. Понял, что лозунги не сильно отличаются от реального.»</p>
-          <cite>Респондент 5 · день открытых дверей</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🔥</span>
-            <span class="emotion-label">Надежда</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:78%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🤔</span>
-            <span class="emotion-label">Сомнение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:55%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">✨</span>
-            <span class="emotion-label">Восхищение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:80%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Слишком много вариантов</span>
-          <span class="pain-chip">Непрозрачность ценностей</span>
-          <span class="pain-chip">«Красивая картинка»</span>
-          <span class="pain-chip">Нет чёткого профиля</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--blue-lt);">4/5</span>
-            <span class="score-lbl">Сарафанное радио</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--blue-lt);">5/5</span>
-            <span class="score-lbl">Среда = критерий №1</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Первое живое посещение школы. «Влюбились в картинку» — эмоция решает. Дочь Екатерины Р. сказала: «Я очень хочу учиться здесь».
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">Видео с педагогами</span>
-          <span class="opp-chip">Открытые ценности</span>
-          <span class="opp-chip">«Для кого мы / не мы»</span>
-          <span class="opp-chip">Живые ученики на дне дверей</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--blue-lt)">1/7</span>
+          <span class="score-lbl">решение за «одним разговором»</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 3: ПОСТУПЛЕНИЕ ══ -->
-    <div class="stage-col s-onboard">
-      <div class="stage-header" data-num="3">
-        <div class="stage-num">Этап 03</div>
-        <div class="stage-title">Поступление<br>и адаптация</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины</strong>
+        Доверенная рекомендация закрывает 80% сомнений. Работа с лояльными семьями как каналом привлечения — стратегически важнее SEO и рекламы.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Шаги</span>
-        <ul class="bullet-list">
-          <li>Вступительное тестирование</li>
-          <li>Собеседование с ребёнком и родителями</li>
-          <li>Знакомство с педагогами</li>
-          <li>1 Сентября · первый день</li>
-          <li>Родительское собрание с правилами</li>
-          <li>Выстраивание соцсвязей ребёнком</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Видеоотзывы семей</span>
+        <span class="opp-chip">«Для кого мы» — явно</span>
+        <span class="opp-chip">Open day без скрипта продаж</span>
+        <span class="opp-chip">Скидка за рекомендацию</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Голос клиента</span>
-        <div class="mini-quote">
-          <p>«Нам сразу сказали: уважаемые родители, уроки с детьми не делаем. Это настоятельная просьба — мы сделаем это лучше.»</p>
-          <cite>Респондент 4 · начало обучения</cite>
+  <!-- ══ ЭТАП 3: ВИЗИТ И ПОСТУПЛЕНИЕ ══ -->
+  <div class="stage-col s-onboard">
+    <div class="stage-header" data-num="3">
+      <div class="stage-num">Этап 03</div>
+      <div class="stage-title">Визит<br>и поступление</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Первый контакт</span>
+      <ul class="bullet-list">
+        <li>Экскурсия / день открытых дверей</li>
+        <li>Тестирование ребёнка и собеседование семьи</li>
+        <li>Общение с учениками и педагогами вживую</li>
+        <li>Оценка пространства и атмосферы</li>
+        <li>Подписание договора и Welcome-пакет</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">WOW или тревога</span>
+      <div class="mini-quote">
+        <p>«Мы влюбились именно на первом этапе, мы влюбились в картинку»</p>
+        <cite>Р1</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Когда мы туда пришли первый раз — это даже на меня, взрослого, произвело большое впечатление. Это Диснейленд»</p>
+        <cite>Р5</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Я пообщался с детьми и понял: лозунги не отличаются от того, что есть на самом деле»</p>
+        <cite>Р5</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤩</span><span class="emotion-label">Восхищение</span><div class="emotion-track"><div class="emotion-fill" style="width:92%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🌟</span><span class="emotion-label">Воодушевление</span><div class="emotion-track"><div class="emotion-fill" style="width:85%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😌</span><span class="emotion-label">Облегчение</span><div class="emotion-track"><div class="emotion-fill" style="width:70%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😰</span><span class="emotion-label">Тревога за тест</span><div class="emotion-track"><div class="emotion-fill" style="width:50%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Парадный формат ≠ реальность</span>
+        <span class="pain-chip">Стресс тестирования ребёнка</span>
+        <span class="pain-chip">Страх не пройти отбор</span>
+        <span class="pain-chip">Риск «влюбиться в картинку»</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--teal-lt)">3/7</span>
+          <span class="score-lbl">ребёнок сам инициировал выбор</span>
         </div>
-        <div class="mini-quote">
-          <p>«Мы праздничный стол накрыли, завели собаку. Всё, чтобы они приняли переход.»</p>
-          <cite>Респондент 1 · стратегия перевода</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😊</span>
-            <span class="emotion-label">Воодушевление</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:88%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😬</span>
-            <span class="emotion-label">Тревога</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🙏</span>
-            <span class="emotion-label">Ожидание</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:92%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Стресс адаптации</span>
-          <span class="pain-chip">Нет знакомых в классе</span>
-          <span class="pain-chip">Новая система оценок</span>
-          <span class="pain-chip">Бытовые неожиданности</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--teal-lt);">2–3</span>
-            <span class="score-lbl">мес. на социализацию (среднее)</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--teal-lt);">88%</span>
-            <span class="score-lbl">учеников чувствуют комфорт</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Первая неделя. Если ребёнок вечером говорит «там было здорово» — лояльность родителя зафиксирована. Если нет — начинается сомнение.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">Welcome-пакет семьи</span>
-          <span class="opp-chip">Явные правила партнёрства</span>
-          <span class="opp-chip">Buddy-система</span>
-          <span class="opp-chip">Контроль адаптации 1 мес.</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--teal-lt)">~60%</span>
+          <span class="score-lbl">решение на визите</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 4: НАЧАЛЬНАЯ ══ -->
-    <div class="stage-col s-primary">
-      <div class="stage-header" data-num="4">
-        <div class="stage-num">Этап 04 · 1–4 кл.</div>
-        <div class="stage-title">Начальная<br>школа</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №1</strong>
+        Первый визит формирует эмоциональную рамку на годы. Впечатление от пространства + живые дети + честный педагог = решение принято. Добавьте honest talk об ограничениях.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Жизнь в школе</span>
-        <ul class="bullet-list">
-          <li>Все ДЗ выполняются в школе</li>
-          <li>Ребёнок возвращается «счастливым»</li>
-          <li>Оценки появляются с 3–4 кл.</li>
-          <li>Родитель отстранён от уроков</li>
-          <li>Кружки и дополнительные занятия</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Живые ученики без скрипта</span>
+        <span class="opp-chip">Честный talk о минусах</span>
+        <span class="opp-chip">Реальный учебный день</span>
+        <span class="opp-chip">Welcome-пакет с ожиданиями</span>
+        <span class="opp-chip">Онбординг-встреча</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Приоритет родителя</span>
-        <div class="mini-quote">
-          <p>«Хороший учитель начальной школы — единственный критерий на этом этапе. До её эталона ещё никто не дотянул.»</p>
-          <cite>Респондент 3 / Респондент 1</cite>
+  <!-- ══ ЭТАП 4: НАЧАЛКА 1–4 ══ -->
+  <div class="stage-col s-primary">
+    <div class="stage-header" data-num="4">
+      <div class="stage-num">Этап 04</div>
+      <div class="stage-title">Начальная<br>школа 1–4</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Адаптация</span>
+      <ul class="bullet-list">
+        <li>Наблюдают за эмоц. состоянием ребёнка ежедневно</li>
+        <li>Общаются с классным руководителем</li>
+        <li>Оценивают домашнюю нагрузку</li>
+        <li>Знакомятся с другими семьями</li>
+        <li>Первые родительские собрания и чаты</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Главный запрос</span>
+      <div class="mini-quote">
+        <p>«В началке было очень важно, чтобы у малыша не отбили желание учиться. Мне было важно их эмоциональное состояние»</p>
+        <cite>Р1</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Начальная школа — это прежде всего формирование интереса к обучению и создание комфортной, поддерживающей среды»</p>
+        <cite>Р2</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤗</span><span class="emotion-label">Оптимизм</span><div class="emotion-track"><div class="emotion-fill" style="width:82%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😬</span><span class="emotion-label">Тревога-наблюдение</span><div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😌</span><span class="emotion-label">Доверие</span><div class="emotion-track"><div class="emotion-fill" style="width:55%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😤</span><span class="emotion-label">1й конфликт</span><div class="emotion-track"><div class="emotion-fill" style="width:35%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Нарушители без реакции учителя</span>
+        <span class="pain-chip">Обещания ≠ реальность</span>
+        <span class="pain-chip">Агрессия в родчате</span>
+        <span class="pain-chip">Нет алгоритма при конфликте</span>
+        <span class="pain-chip">Чрезмерная опека / нянизм</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--gold-lt)">6/7</span>
+          <span class="score-lbl">называют эмоцию KPI этапа</span>
         </div>
-        <div class="mini-quote">
-          <p>«Было важно, чтобы малыш не боялся школы. Чтобы ему хотелось идти. И чтобы их там научили учиться.»</p>
-          <cite>Респондент 4</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😌</span>
-            <span class="emotion-label">Спокойствие</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:82%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🥰</span>
-            <span class="emotion-label">Гордость</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:75%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">👀</span>
-            <span class="emotion-label">Наблюдение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:65%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Попустительство педагога</span>
-          <span class="pain-chip">Физическая небезопасность</span>
-          <span class="pain-chip">Активные родители мешают</span>
-          <span class="pain-chip">Нарушение границ детьми</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--gold-lt);">91%</span>
-            <span class="score-lbl">учеников нравится свой класс</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--gold-lt);">5/5</span>
-            <span class="score-lbl">Учитель — главное на этапе</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Если педагог «горит» — семья влюблена. Если педагог допускает хаос — семья начинает уходить. Стулья, летящие по классу, → перевод.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">Звёздные учителя нач. кл.</span>
-          <span class="opp-chip">Нет ДЗ домой — правило</span>
-          <span class="opp-chip">Протокол с активными родит.</span>
-          <span class="opp-chip">Безопасность = приоритет</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--gold-lt)">0</span>
+          <span class="score-lbl">родителей довольны оценками в 1 кл.</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 5: СРЕДНЯЯ ══ -->
-    <div class="stage-col s-middle">
-      <div class="stage-header" data-num="5">
-        <div class="stage-num">Этап 05 · 5–9 кл.</div>
-        <div class="stage-title">Средняя<br>школа</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №2</strong>
+        Первый конфликт или инцидент в классе. Реакция школы в течение 48 часов — либо цементирует доверие, либо разрушает его навсегда. Это момент с наибольшим весом для NPS.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Жизнь в школе</span>
-        <ul class="bullet-list">
-          <li>Смена классного руководителя</li>
-          <li>Несколько педагогов по предметам</li>
-          <li>Активная социальная жизнь</li>
-          <li>Появление репетиторов (4/5 семей)</li>
-          <li>Профильные кружки и секции</li>
-          <li>Первые мысли о будущем</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Стартовая встреча куратора</span>
+        <span class="opp-chip">Протокол 48ч при конфликте</span>
+        <span class="opp-chip">Правила родчата</span>
+        <span class="opp-chip">Честный онбординг-документ</span>
+        <span class="opp-chip">Без оценок до 3 класса</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Приоритет родителя</span>
-        <div class="mini-quote">
-          <p>«Грамотное управление подростками. Разруливание конфликтов — и групповых, и личных.»</p>
-          <cite>Респондент 3 · блиц 5–6 кл.</cite>
+  <!-- ══ ЭТАП 5: СРЕДНЯЯ 5–9 ══ -->
+  <div class="stage-col s-middle">
+    <div class="stage-header" data-num="5">
+      <div class="stage-num">Этап 05</div>
+      <div class="stage-title">Средняя<br>школа 5–9</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Мониторинг</span>
+      <ul class="bullet-list">
+        <li>Мониторинг успеваемости через LMS</li>
+        <li>Оценивают педагогов в средней школе</li>
+        <li>Принимают решение о репетиторах</li>
+        <li>Участвуют в проектах и мероприятиях</li>
+        <li>Первые сравнения с другими школами</li>
+        <li>Разрешают конфликты самостоятельно или через школу</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Запросы растут</span>
+      <div class="mini-quote">
+        <p>«Средняя — развитие самостоятельности, ответственности и навыков самоорганизации»</p>
+        <cite>Р2</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Только моя настойчивость привела к тому, что по буллингу сделали хотя бы устные предупреждения»</p>
+        <cite>Р6</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">😐</span><span class="emotion-label">Переменно</span><div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😤</span><span class="emotion-label">Раздражение</span><div class="emotion-track"><div class="emotion-fill" style="width:55%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🙏</span><span class="emotion-label">Удовлетворённость</span><div class="emotion-track"><div class="emotion-fill" style="width:50%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🏃</span><span class="emotion-label">Усталость</span><div class="emotion-track"><div class="emotion-fill" style="width:48%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Слабые педагоги среднего звена</span>
+        <span class="pain-chip">Буллинг без реакции</span>
+        <span class="pain-chip">Текучка учителей</span>
+        <span class="pain-chip">Скрытые допоплаты</span>
+        <span class="pain-chip">Родчат как зона войны</span>
+        <span class="pain-chip">Кризис 5-го класса</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--amber-lt)">3/7</span>
+          <span class="score-lbl">столкнулись с буллингом / серьёзным конфликтом</span>
         </div>
-        <div class="mini-quote">
-          <p>«Педагог, который может завоевать уважение — не в строгости, а именно в уважении. Найди подход, договорись.»</p>
-          <cite>Респондент 1</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😤</span>
-            <span class="emotion-label">Напряжение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:68%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🌀</span>
-            <span class="emotion-label">Неопределённость</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:72%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">💪</span>
-            <span class="emotion-label">Вовлечённость</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Текучка педагогов</span>
-          <span class="pain-chip">Дисциплина на уроках</span>
-          <span class="pain-chip">Интриги в классе</span>
-          <span class="pain-chip">Система оценок непонятна</span>
-          <span class="pain-chip">Нет цели — зачем учиться</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--amber-lt);">4/5</span>
-            <span class="score-lbl">семей взяли репетиторов</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--amber-lt);">52%</span>
-            <span class="score-lbl">учеников ходят в библиотеку</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Появление репетитора = сигнал недоверия школе или принятие системы. Кризис подростка без поддержки школы → риск смены.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">Тьютор с 7 класса</span>
-          <span class="opp-chip">Разноуровн. обучение</span>
-          <span class="opp-chip">Протокол конфликтов</span>
-          <span class="opp-chip">Первые разговоры о цели</span>
-          <span class="opp-chip">Стабильность педагогов</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--amber-lt)">4/7</span>
+          <span class="score-lbl">имеют репетиторов в этом периоде</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 6: СТАРШАЯ ══ -->
-    <div class="stage-col s-senior">
-      <div class="stage-header" data-num="6">
-        <div class="stage-num">Этап 06 · 10–11 кл.</div>
-        <div class="stage-title">Старшая<br>школа</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №3</strong>
+        Первое серьёзное испытание (буллинг, слабый педагог). Проактивная реакция школы = лояльность на годы. Молчание и перекладывание = юристы и уход семьи.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">Жизнь в школе</span>
-        <ul class="bullet-list">
-          <li>ИУП: сокращение непрофильных предметов</li>
-          <li>Досрочная сдача базовых ЕГЭ в 10 кл.</li>
-          <li>Интенсивная подготовка к экзаменам</li>
-          <li>Тьюторские сессии: цели и вуз</li>
-          <li>Психологическая поддержка</li>
-          <li>Сохранение внеурочной жизни</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Независимый антибуллинг-канал</span>
+        <span class="opp-chip">Протокол смены педагога</span>
+        <span class="opp-chip">Прозрачный прайс услуг</span>
+        <span class="opp-chip">Модерация родчата</span>
+        <span class="opp-chip">Адаптация к 5 классу</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Голос клиента</span>
-        <div class="mini-quote">
-          <p>«Старшая школа — это машина по подготовке к ЕГЭ. Но с одной стороны ЕГЭ, с другой — это подросток, есть ещё детство.»</p>
-          <cite>Респондент 1 / Респондент 4</cite>
+  <!-- ══ ЭТАП 6: СТАРШАЯ 10–11 ══ -->
+  <div class="stage-col s-senior">
+    <div class="stage-header" data-num="6">
+      <div class="stage-num">Этап 06</div>
+      <div class="stage-title">Старшая<br>школа 10–11</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">ЕГЭ-режим</span>
+      <ul class="bullet-list">
+        <li>Наём репетиторов (практически у всех)</li>
+        <li>Усиленный контроль академических результатов</li>
+        <li>Баланс учёбы и эмоционального здоровья ребёнка</li>
+        <li>Профориентация и выбор вуза</li>
+        <li>Сравнение подходов школы и репетиторов</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Тревога нарастает</span>
+      <div class="mini-quote">
+        <p>«Хочется, чтобы она системно готовилась к ЕГЭ. С другой стороны — ребёнок не должен загоняться»</p>
+        <cite>Р1</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Без целевой подготовки именно к экзаменам успеха не будет. Я заблуждалась, думая, что школы хватит»</p>
+        <cite>Р1</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">😰</span><span class="emotion-label">Тревога</span><div class="emotion-track"><div class="emotion-fill" style="width:90%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😓</span><span class="emotion-label">Давление</span><div class="emotion-track"><div class="emotion-fill" style="width:80%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😤</span><span class="emotion-label">Усталость</span><div class="emotion-track"><div class="emotion-fill" style="width:70%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🫂</span><span class="emotion-label">Нужна поддержка</span><div class="emotion-track"><div class="emotion-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Школа не = подготовка к ЕГЭ</span>
+        <span class="pain-chip">Нет профориентации</span>
+        <span class="pain-chip">Перегруженность ребёнка</span>
+        <span class="pain-chip">Нет псих. поддержки родителя</span>
+        <span class="pain-chip">Выгорание учителей</span>
+        <span class="pain-chip">Неясный ИУП</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--coral-lt)">6/7</span>
+          <span class="score-lbl">используют репетиторов в 10–11 кл.</span>
         </div>
-        <div class="mini-quote">
-          <p>«ИУП в старших классах — очень важно. В государственных школах это невозможно — там ставят палки в колёса.»</p>
-          <cite>Респондент 3</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">😰</span>
-            <span class="emotion-label">Стресс</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:85%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🏋️</span>
-            <span class="emotion-label">Давление</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:78%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🌅</span>
-            <span class="emotion-label">Предвкушение</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:65%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Репетиторы неизбежны</span>
-          <span class="pain-chip">Избыточный формализм</span>
-          <span class="pain-chip">Нет зон отдыха</span>
-          <span class="pain-chip">Лавина нагрузки в 11 кл.</span>
-          <span class="pain-chip">Психол. выгорание</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--coral-lt);">5/5</span>
-            <span class="score-lbl">ЕГЭ = главный приоритет</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--coral-lt);">4/5</span>
-            <span class="score-lbl">Тьюторство критично</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          ЕГЭ-период. Если школа помогла с ИУП, досрочной сдачей, тьютором — родитель становится адвокатом бренда навсегда.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">ИУП как стандарт</span>
-          <span class="opp-chip">Досрочные ЕГЭ в 10 кл.</span>
-          <span class="opp-chip">Кафе / зоны для «окон»</span>
-          <span class="opp-chip">Снять формализм формы</span>
-          <span class="opp-chip">Психолог на группу</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--coral-lt)">2/7</span>
+          <span class="score-lbl">довольны ЕГЭ-подготовкой школы</span>
         </div>
       </div>
     </div>
-
-    <!-- ══ STAGE 7: ВЫПУСК ══ -->
-    <div class="stage-col s-grad">
-      <div class="stage-header" data-num="7">
-        <div class="stage-num">Этап 07</div>
-        <div class="stage-title">Выпуск<br>и лояльность</div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №4</strong>
+        Честный разговор школы с родителем о ЕГЭ: что даёт школа, где нужен репетитор. Такая честность строит доверие. Её отсутствие = ощущение брошенности.
       </div>
-
-      <!-- Actions -->
-      <div class="stage-cell r-actions">
-        <span class="cell-tag stage-tag">После школы</span>
-        <ul class="bullet-list">
-          <li>Выпускной · эмоциональный финал</li>
-          <li>Поступление в вуз</li>
-          <li>Рекомендации знакомым</li>
-          <li>Отдача младших детей в эту же школу</li>
-          <li>Участие в сообществе выпускников</li>
-        </ul>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">ИУП как стандарт</span>
+        <span class="opp-chip">Честный ЕГЭ-план с 9 кл.</span>
+        <span class="opp-chip">Псих. поддержка родителя</span>
+        <span class="opp-chip">Профориентация со встречами</span>
+        <span class="opp-chip">Кружок выпускников-менторов</span>
       </div>
+    </div>
+  </div>
 
-      <!-- Thoughts -->
-      <div class="stage-cell r-thoughts">
-        <span class="cell-tag stage-tag">Критерии успеха</span>
-        <div class="mini-quote">
-          <p>«То, что он захочет учиться дальше» — вот критерий успешного окончания школы.</p>
-          <cite>Респондент 5</cite>
+  <!-- ══ ЭТАП 7: ПЕРЕОСМЫСЛЕНИЕ ══ -->
+  <div class="stage-col s-exit">
+    <div class="stage-header" data-num="7">
+      <div class="stage-num">Этап 07</div>
+      <div class="stage-title">Переосмысление<br>/ Развилка</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">Точка выбора</span>
+      <ul class="bullet-list">
+        <li>Анализируют соотношение цена / ценность</li>
+        <li>Слушают ребёнка (часто — он инициирует уход)</li>
+        <li>Сравнивают с альтернативами</li>
+        <li>Нет exit-диалога со школой в большинстве случаев</li>
+        <li>Начинают рекомендовать или предостерегать других</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Сомнение</span>
+      <div class="mini-quote">
+        <p>«Настя сама попросила перевести её в государственную школу. И все довольны»</p>
+        <cite>Р3</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Школа из филантропского проекта превращается в коммерческую структуру. Это огорчает»</p>
+        <cite>Р5</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Может быть, надо было на старших классах менять школу»</p>
+        <cite>Р7</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">😔</span><span class="emotion-label">Разочарование</span><div class="emotion-track"><div class="emotion-fill" style="width:65%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤨</span><span class="emotion-label">Сомнение</span><div class="emotion-track"><div class="emotion-fill" style="width:60%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😒</span><span class="emotion-label">Усталость от школы</span><div class="emotion-track"><div class="emotion-fill" style="width:50%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🤝</span><span class="emotion-label">Благодарность (если +)</span><div class="emotion-track"><div class="emotion-fill" style="width:35%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Нет exit-диалога</span>
+        <span class="pain-chip">Школа не пытается удержать</span>
+        <span class="pain-chip">Мнение ребёнка игнорируется</span>
+        <span class="pain-chip">Непонятно, кто виноват</span>
+        <span class="pain-chip">Потраченные деньги и время</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--rose-lt)">3/7</span>
+          <span class="score-lbl">сменили школу хотя бы раз</span>
         </div>
-        <div class="mini-quote">
-          <p>«Просто чтобы было о чём тепло вспомнить. А потом, может быть, захотеть своих детей туда тоже.»</p>
-          <cite>Респондент 3</cite>
-        </div>
-      </div>
-
-      <!-- Emotions -->
-      <div class="stage-cell r-emotions">
-        <div class="emotion-wrapper">
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🥲</span>
-            <span class="emotion-label">Ностальгия</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:90%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">🎉</span>
-            <span class="emotion-label">Гордость</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:85%"></div></div>
-          </div>
-          <div class="emotion-bar-row">
-            <span class="emotion-emoji">💬</span>
-            <span class="emotion-label">Желание рассказать</span>
-            <div class="emotion-track"><div class="emotion-fill" style="width:75%"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pain -->
-      <div class="stage-cell r-pain">
-        <div class="pain-chips">
-          <span class="pain-chip">Нет сообщества выпускников</span>
-          <span class="pain-chip">Отсутствие музея / памяти</span>
-          <span class="pain-chip">Связь со школой теряется</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="stage-cell r-data">
-        <div class="score-grid">
-          <div class="score-item">
-            <span class="score-num" style="color:var(--teal-lt);">91%</span>
-            <span class="score-lbl">учеников хотят музей</span>
-          </div>
-          <div class="score-item">
-            <span class="score-num" style="color:var(--teal-lt);">86%</span>
-            <span class="score-lbl">остались бы здесь снова</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moment of truth -->
-      <div class="stage-cell r-moment">
-        <div class="mot-badge">
-          <strong>Момент истины</strong>
-          Выпускной вечер. Тёплые воспоминания здесь = лучший маркетинг. Если ребёнок говорит «спасибо» — семья рекомендует школу навсегда.
-        </div>
-      </div>
-
-      <!-- Opportunities -->
-      <div class="stage-cell r-opps">
-        <div class="opp-chips">
-          <span class="opp-chip">Музей / архив школы</span>
-          <span class="opp-chip">Сообщество выпускников</span>
-          <span class="opp-chip">Символика · сувениры</span>
-          <span class="opp-chip">Реферальная программа</span>
-          <span class="opp-chip">Мл. братья/сёстры скидка</span>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--rose-lt)">0/7</span>
+          <span class="score-lbl">получили exit-интервью от школы</span>
         </div>
       </div>
     </div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №5</strong>
+        Exit-диалог — упущенный момент истины. Семья, которую выслушали при уходе, становится нейтральной или даже рекомендует. Без диалога — уходит детрактором.
+      </div>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Exit-интервью (обязательно)</span>
+        <span class="opp-chip">Check-in за 6 мес. до решения</span>
+        <span class="opp-chip">Голос ребёнка в системе</span>
+        <span class="opp-chip">Анализ причин ухода ежекварт.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ЭТАП 8: ВЫПУСК И ЛОЯЛЬНОСТЬ ══ -->
+  <div class="stage-col s-grad">
+    <div class="stage-header" data-num="8">
+      <div class="stage-num">Этап 08</div>
+      <div class="stage-title">Выпуск<br>и лояльность</div>
+    </div>
+    <div class="stage-cell r-actions">
+      <span class="cell-tag stage-tag">После школы</span>
+      <ul class="bullet-list">
+        <li>Выпускной — эмоциональный финал</li>
+        <li>Поступление в вуз — финальная проверка</li>
+        <li>Рекомендации знакомым (устный NPS)</li>
+        <li>Возможность отдать младших детей в ту же школу</li>
+        <li>Участие в сообществе выпускников</li>
+      </ul>
+    </div>
+    <div class="stage-cell r-thoughts">
+      <span class="cell-tag stage-tag">Критерии успеха</span>
+      <div class="mini-quote">
+        <p>«Критерий успеха — то, что он захочет учиться дальше»</p>
+        <cite>Р5</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Чтобы ожидания ребёнка оправдались, и воспоминания о школе были счастливыми»</p>
+        <cite>Р1</cite>
+      </div>
+      <div class="mini-quote">
+        <p>«Сформированная личность — уверенная, мотивированная, понимающая, чего хочет»</p>
+        <cite>Р2</cite>
+      </div>
+    </div>
+    <div class="stage-cell r-emotions">
+      <div class="emotion-wrapper">
+        <div class="emotion-bar-row"><span class="emotion-emoji">🥲</span><span class="emotion-label">Ностальгия</span><div class="emotion-track"><div class="emotion-fill" style="width:88%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">🎉</span><span class="emotion-label">Гордость</span><div class="emotion-track"><div class="emotion-fill" style="width:82%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">💬</span><span class="emotion-label">Желание рассказать</span><div class="emotion-track"><div class="emotion-fill" style="width:75%"></div></div></div>
+        <div class="emotion-bar-row"><span class="emotion-emoji">😮‍💨</span><span class="emotion-label">Облегчение</span><div class="emotion-track"><div class="emotion-fill" style="width:70%"></div></div></div>
+      </div>
+    </div>
+    <div class="stage-cell r-pain">
+      <div class="pain-chips">
+        <span class="pain-chip">Нет сообщества выпускников</span>
+        <span class="pain-chip">Связь со школой теряется</span>
+        <span class="pain-chip">Нет реферальной программы</span>
+        <span class="pain-chip">Нет музея / архива памяти</span>
+      </div>
+    </div>
+    <div class="stage-cell r-data">
+      <div class="score-grid">
+        <div class="score-item">
+          <span class="score-num" style="color:var(--teal-lt)">5/7</span>
+          <span class="score-lbl">критерий — желание учиться / личность</span>
+        </div>
+        <div class="score-item">
+          <span class="score-num" style="color:var(--teal-lt)">4/7</span>
+          <span class="score-lbl">назвали эмоцию критерием успеха</span>
+        </div>
+      </div>
+    </div>
+    <div class="stage-cell r-moment">
+      <div class="mot-badge">
+        <strong>Момент истины №6</strong>
+        Выпускной вечер. Тёплые воспоминания здесь = лучший маркетинг школы на десятилетие вперёд. Если ребёнок говорит «спасибо» — семья рекомендует навсегда.
+      </div>
+    </div>
+    <div class="stage-cell r-opps">
+      <div class="opp-chips">
+        <span class="opp-chip">Сообщество выпускников</span>
+        <span class="opp-chip">Архив / музей школы</span>
+        <span class="opp-chip">Реферальная программа</span>
+        <span class="opp-chip">Скидка за мл. братьев/сестёр</span>
+        <span class="opp-chip">Менторство alumni</span>
+      </div>
+    </div>
+  </div>
 
   </div><!-- /stages-grid -->
 </div><!-- /cjm-wrapper -->
-</div><!-- /overflow-x -->
+</div><!-- /overflow -->
 
-<!-- ══════════════════ BOTTOM INSIGHTS ══════════════════ -->
-<div style="padding: 40px 48px; background: #111E2F; border-top: 1px solid rgba(255,255,255,0.07);">
-  <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; display:flex; align-items:center; gap:10px;">
-    <span style="display:block; width:24px; height:1px; background:var(--gold);"></span>
-    Ключевые паттерны и инсайты
-  </div>
+<!-- BOTTOM INSIGHTS -->
+<div class="insights-section">
+  <div class="section-eyebrow">Ключевые паттерны и инсайты</div>
+  <div class="insights-grid">
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-
-    <div style="background: rgba(94,63,153,0.1); border: 1px solid rgba(94,63,153,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">🎯</div>
-      <div style="font-weight:600; font-size:12px; color:var(--purple-lt); margin-bottom:8px;">Тройной критерий успеха</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">Родители оценивают школу по трём несводимым показателям: <strong style="color:var(--cream);">ЕГЭ / поступление</strong> (измеримое), <strong style="color:var(--cream);">друзья и сообщество</strong> (социальное) и <strong style="color:var(--cream);">тёплые воспоминания</strong> (эмоциональное). Школа, побеждающая по всем трём, становится «школой навсегда».</div>
+    <div class="insight-card" style="background:rgba(94,63,153,.1);border:1px solid rgba(94,63,153,.2)">
+      <div class="insight-icon">🎯</div>
+      <div class="insight-title" style="color:var(--purple-lt)">Тройной критерий успеха</div>
+      <div class="insight-body">Родители оценивают школу по трём несводимым показателям: <strong>ЕГЭ / поступление</strong> (измеримое), <strong>друзья и сообщество</strong> (социальное) и <strong>тёплые воспоминания</strong> (эмоциональное). Школа, побеждающая по всем трём, становится «школой навсегда». Большинство школ работают только с первым.</div>
     </div>
 
-    <div style="background: rgba(186,117,23,0.1); border: 1px solid rgba(186,117,23,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">📈</div>
-      <div style="font-weight:600; font-size:12px; color:var(--amber-lt); margin-bottom:8px;">Сдвиг приоритетов</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">Запрос эволюционирует от <strong style="color:var(--cream);">«эмоций»</strong> (1–4 кл.) через <strong style="color:var(--cream);">«среду»</strong> (5–9 кл.) к <strong style="color:var(--cream);">«стратегии»</strong> (10–11 кл.). Школа, которая осознанно меняет формат вместе с ребёнком, воспринимается как партнёр, а не поставщик услуг.</div>
+    <div class="insight-card" style="background:rgba(186,117,23,.1);border:1px solid rgba(186,117,23,.2)">
+      <div class="insight-icon">📈</div>
+      <div class="insight-title" style="color:var(--amber-lt)">Сдвиг приоритетов по ступеням</div>
+      <div class="insight-body">Запрос эволюционирует: от <strong>«эмоций»</strong> (1–4 кл.) через <strong>«среду»</strong> (5–9 кл.) к <strong>«стратегии»</strong> (10–11 кл.). Школа, осознанно меняющая формат взаимодействия с семьёй вместе с ростом ребёнка, воспринимается как партнёр, а не поставщик услуг.</div>
     </div>
 
-    <div style="background: rgba(201,78,58,0.1); border: 1px solid rgba(201,78,58,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">⚡</div>
-      <div style="font-weight:600; font-size:12px; color:var(--coral-lt); margin-bottom:8px;">Главная угроза лояльности</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">Расхождение между <strong style="color:var(--cream);">обещанием</strong> (красивая картинка, яркие праздники) и <strong style="color:var(--cream);">реальностью</strong> (уровень знаний, стабильность педагогов) — единственная причина, которая заставляет уйти даже лояльную семью. Прозрачность дороже маркетинга.</div>
+    <div class="insight-card" style="background:rgba(201,78,58,.1);border:1px solid rgba(201,78,58,.2)">
+      <div class="insight-icon">⚡</div>
+      <div class="insight-title" style="color:var(--coral-lt)">Главная угроза лояльности</div>
+      <div class="insight-body">Расхождение между <strong>обещанием</strong> (красивая картинка, яркие праздники) и <strong>реальностью</strong> (уровень знаний, реакция на конфликт, стабильность педагогов) — единственная причина, которая заставляет уйти даже самую лояльную семью. <strong>Прозрачность дороже маркетинга.</strong></div>
     </div>
 
-    <div style="background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">🐦</div>
-      <div style="font-weight:600; font-size:12px; color:var(--teal-lt); margin-bottom:8px;">Снегирь живёт в головах</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">13 из 22 учеников, придумавших прозвище, написали «Снегири/Снегирь/Снегирёк». Символ принят без маркетинга. <strong style="color:var(--cream);">91% хотят музей, 84% — символику.</strong> Потенциал идентичности огромен — его нужно только оформить.</div>
+    <div class="insight-card" style="background:rgba(42,107,172,.1);border:1px solid rgba(42,107,172,.2)">
+      <div class="insight-icon">👩‍🏫</div>
+      <div class="insight-title" style="color:var(--blue-lt)">Учитель = весь бренд</div>
+      <div class="insight-body">Все 7 семей оценивают школу через призму педагога. «О чём рассказываете знакомым?» — ответ №1: «Об учителях». <strong>Вовлечённый педагог = лучшая реклама. Выгоревший педагог = причина ухода.</strong> Никакая инфраструктура не заменяет горящего человека у доски.</div>
     </div>
 
-    <div style="background: rgba(42,107,172,0.1); border: 1px solid rgba(42,107,172,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">👩‍🏫</div>
-      <div style="font-weight:600; font-size:12px; color:var(--blue-lt); margin-bottom:8px;">Учитель = весь бренд</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">Все 5 семей рассказывают о школе через учителей. «Об учителях» — ответ №1 на вопрос «о чём рассказываете знакомым». <strong style="color:var(--cream);">Вовлечённый педагог = лучшая реклама. Выгоревший педагог = уход семьи.</strong></div>
+    <div class="insight-card" style="background:rgba(29,158,117,.1);border:1px solid rgba(29,158,117,.2)">
+      <div class="insight-icon">🧒</div>
+      <div class="insight-title" style="color:var(--teal-lt)">Ребёнок как агент выбора</div>
+      <div class="insight-body">В 3 из 7 случаев именно ребёнок инициировал смену школы — <strong>не родитель</strong>. Школы не работают с удержанием через ученика, не собирают его мнение, не закрывают отношения с ним. Голос ребёнка — упущенный ресурс лояльности.</div>
     </div>
 
-    <div style="background: rgba(196,154,60,0.1); border: 1px solid rgba(196,154,60,0.2); border-radius: 8px; padding: 18px;">
-      <div style="font-size:20px; margin-bottom:10px;">🏗️</div>
-      <div style="font-weight:600; font-size:12px; color:var(--gold-lt); margin-bottom:8px;">Пространство влияет на лояльность</div>
-      <div style="font-size:11px; line-height:1.6; color:rgba(248,244,238,0.65);">Гардероб — 22 упоминания боли. Зоны отдыха — 82% учеников фиксируют дефицит. Для старшеклассников кафе/рекреация = способ оставаться в школе дольше. <strong style="color:var(--cream);">Инвестиция в пространство = инвестиция в лояльность.</strong></div>
+    <div class="insight-card" style="background:rgba(196,154,60,.1);border:1px solid rgba(196,154,60,.2)">
+      <div class="insight-icon">🏗️</div>
+      <div class="insight-title" style="color:var(--gold-lt)">6 моментов истины</div>
+      <div class="insight-body">Путь содержит 6 критических точек, где решается лояльность: <strong>первый визит</strong>, <strong>первый конфликт</strong>, <strong>буллинг в средней</strong>, <strong>честный разговор о ЕГЭ</strong>, <strong>exit-диалог</strong> и <strong>выпускной</strong>. Школы, системно работающие с этими точками, формируют лояльность, которая передаётся внутри социального круга семьи.</div>
     </div>
 
   </div>
 </div>
 
-<!-- ══════════════════ LEGEND ══════════════════ -->
+<!-- LEGEND -->
 <div class="legend-bar">
-  <span style="font-weight:600; color:rgba(248,244,238,0.55); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase;">Этапы:</span>
+  <span style="font-weight:600;color:rgba(248,244,238,.55);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;">Этапы:</span>
   <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>01 Осознание</span>
   <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>02 Поиск</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>03 Поступление</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>04 Началка 1–4</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>05 Средняя 5–9</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>06 Старшая 10–11</span>
-  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>07 Выпуск</span>
-  <span style="margin-left:auto; display:flex; gap:16px;">
-    <span class="legend-item"><span style="width:24px; height:5px; background:rgba(201,78,58,0.5); border-radius:2px; display:inline-block;"></span>Боль</span>
-    <span class="legend-item"><span style="width:24px; height:5px; background:rgba(29,158,117,0.5); border-radius:2px; display:inline-block;"></span>Возможность</span>
-    <span class="legend-item"><span style="width:24px; height:5px; background:rgba(196,154,60,0.5); border-radius:2px; display:inline-block;"></span>Момент истины</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>03 Визит</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>04 Началка</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>05 Средняя</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>06 Старшая</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--rose)"></span>07 Развилка</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>08 Выпуск</span>
+  <span style="margin-left:auto;display:flex;gap:16px;">
+    <span class="legend-item"><span style="width:24px;height:5px;background:rgba(201,78,58,.5);border-radius:2px;display:inline-block;"></span>Боль</span>
+    <span class="legend-item"><span style="width:24px;height:5px;background:rgba(29,158,117,.5);border-radius:2px;display:inline-block;"></span>Возможность</span>
+    <span class="legend-item"><span style="width:24px;height:5px;background:rgba(196,154,60,.5);border-radius:2px;display:inline-block;"></span>Момент истины</span>
   </span>
 </div>
 
 <!-- FOOTER -->
 <div class="footer">
-  <span>Школа «Снегири» · Москва · Customer Journey Map · 2026</span>
-  <span>Источники: 5 интервью · опрос 58 уч. · опрос 23 пед. · 106 кодированных фрагментов</span>
-  <span>Метод: тематическое кодирование + кросс-анализ кейсов</span>
+  <span>Частная школа · Москва · Customer Journey Map · 2026</span>
+  <span>Источники: 7 глубинных интервью · 25 открытых кодов · тематический кросс-анализ · Хорошкола, МЭШ и другие</span>
+  <span>Метод: тематическое кодирование + кросс-анализ 7 кейсов</span>
 </div>
 
+
+<style>
+  @media (max-width: 900px) {
+    .insights-grid { grid-template-columns: repeat(2,1fr); }
+    .masthead { padding: 24px 24px 20px; }
+    .masthead h1 { font-size: 28px; }
+    .persona-strip { padding: 0 24px; }
+    .legend-bar { padding: 12px 24px; }
+    .footer { padding: 14px 24px; }
+    .insights-section { padding: 28px 24px; }
+  }
+  @media (max-width: 560px) {
+    .insights-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </body>
 </html>
